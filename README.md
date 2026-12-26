@@ -2,7 +2,7 @@
 
 Yonsei University, College of AI Convergence, Department of Computer Science
 Intensive graduate course, 4–19 January 2027 · Room D504
-Instructor: Ritajit Majumdar (IBM Quantum)
+Instructor: Dr. Ritajit Majumdar (IBM Quantum)
 
 **Course website:** https://ritajitmajumdar1.github.io/csi6727-applied-qc/
 
