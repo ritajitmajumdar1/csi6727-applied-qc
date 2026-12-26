@@ -1,0 +1,6 @@
+.DS_Store
+*_solutions.ipynb
+.ipynb_checkpoints/
+# local alternative not for publishing
+index_commons_photo.html
+assets/img/yonsei_underwood_commons.jpg

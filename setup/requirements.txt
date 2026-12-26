@@ -1,0 +1,11 @@
+qiskit==2.6.2
+qiskit-ibm-runtime==0.52.0
+qiskit-aer==0.18.2
+qiskit-addon-utils==0.4.0
+qiskit-addon-sqd==0.14.1
+qiskit-addon-mpf==0.3.0
+ffsim==0.0.86
+pyscf==2.15.0
+matplotlib
+pylatexenc
+jupyterlab

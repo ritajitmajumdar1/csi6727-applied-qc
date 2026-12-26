@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSI6727 · Applied Quantum Computing · Yonsei University 2027</title>
+<meta name="description" content="CSI6727 Applied Quantum Computing: Near-Term Algorithms and Practical Skills. Intensive graduate course, Yonsei University, 4–19 January 2027. Instructor: Ritajit Majumdar.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#0f2b5b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CSI6727 · Yonsei University">
+<meta property="og:title" content="CSI6727 · Applied Quantum Computing: Near-Term Algorithms and Practical Skills">
+<meta property="og:description" content="Intensive graduate course at Yonsei University, 4–19 January 2027: Qiskit, VQE, QAOA, sample-based quantum diagonalization, Hamiltonian simulation and error mitigation, with hands-on labs on IBM quantum hardware.">
+<meta property="og:url" content="https://ritajitmajumdar1.github.io/csi6727-applied-qc/">
+<meta property="og:image" content="https://ritajitmajumdar1.github.io/csi6727-applied-qc/assets/img/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CSI6727 Applied Quantum Computing, Yonsei University, January 2027">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CSI6727 · Applied Quantum Computing">
+<meta name="twitter:description" content="Intensive graduate course at Yonsei University, 4–19 January 2027: Qiskit, VQE, QAOA, sample-based quantum diagonalization, Hamiltonian simulation and error mitigation, with hands-on labs on IBM quantum hardware.">
+<meta name="twitter:image" content="https://ritajitmajumdar1.github.io/csi6727-applied-qc/assets/img/social-card.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yonsei: #0f2b5b;
+    --yonsei-deep: #081a3a;
+    --accent: #7fb2ff;
+    --ink: #14213d;
+    --muted: #5b6478;
+    --bg: #f7f8fb;
+    --card: #ffffff;
+    --line: #e3e7ef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #e8ecf4;
+      --muted: #a3adc2;
+      --bg: #0b1222;
+      --card: #121b30;
+      --line: #22304d;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    color: #fff;
+    isolation: isolate;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: var(--hero-img, url("assets/img/underwood_hall.jpg")) var(--hero-pos, center 35%) / cover no-repeat;
+    z-index: -2;
+    transform: scale(1.06);
+    animation: drift 24s ease-out forwards;
+  }
+  @keyframes drift { to { transform: scale(1); } }
+  .hero::after {
+    content: "";
+    position: absolute; inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to top, rgba(8,26,58,.96) 0%, rgba(8,26,58,.80) 30%, rgba(8,26,58,.25) 62%, rgba(8,26,58,.10) 100%);
+  }
+  .topbar {
+    position: absolute; top: 0; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 18px clamp(16px, 5vw, 64px);
+    font-size: .8rem; letter-spacing: .08em; text-transform: uppercase;
+    font-weight: 600;
+    gap: 16px;
+  }
+  .topbar .chip {
+    background: rgba(25,58,112,.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,.22);
+    text-shadow: 0 1px 3px rgba(8,26,58,.45);
+    border-radius: 12px;
+    padding: 10px 16px;
+  }
+  .topbar .uni { display: flex; flex-direction: column; line-height: 1.4; }
+  .topbar .uni small { opacity: .82; letter-spacing: .06em; font-weight: 400; font-size: .72rem; }
+  .topbar .when { white-space: nowrap; }
+
+  .hero-content {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 5vw, 64px) clamp(56px, 10vh, 104px);
+  }
+  .nowrap { white-space: nowrap; }
+  .course-id {
+    font-family: "Inter", system-ui, sans-serif;
+    line-height: 1;
+    vertical-align: middle;
+    position: relative; top: -.1em;
+    margin-left: clamp(12px, 1.6vw, 22px);
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: .9rem; letter-spacing: .14em;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--yonsei);
+    box-shadow: 0 6px 20px -6px rgba(8,26,58,.6);
+  }
+  .course-id .dot { width: 8px; height: 8px; border-radius: 50%; background: #2f6fd6; }
+  h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(2.3rem, 6.4vw, 4.9rem);
+    line-height: 1.04;
+    letter-spacing: -.015em;
+    margin: 22px 0 14px;
+    max-width: 16ch;
+    text-wrap: balance;
+  }
+  .subtitle {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+    opacity: .92;
+    text-wrap: balance;
+  }
+  .ko {
+    font-family: "Noto Sans KR", sans-serif;
+    font-size: clamp(.95rem, 1.6vw, 1.08rem);
+    opacity: .72;
+    margin-top: 8px;
+  }
+  .meta {
+    display: flex; flex-wrap: wrap; gap: 10px 28px;
+    margin-top: 34px; padding-top: 22px;
+    border-top: 1px solid rgba(255,255,255,.22);
+    font-size: .98rem;
+  }
+  .meta span { display: inline-flex; align-items: baseline; gap: 8px; }
+  .meta b { font-weight: 600; }
+  .meta i { font-style: normal; opacity: .68; font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; }
+  .scroll-cue {
+    position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+    width: 22px; height: 34px; border: 1.5px solid rgba(255,255,255,.55); border-radius: 12px;
+  }
+  .scroll-cue::before {
+    content: ""; position: absolute; left: 50%; top: 7px; width: 3px; height: 7px;
+    margin-left: -1.5px; border-radius: 2px; background: #fff;
+    animation: cue 1.8s ease-in-out infinite;
+  }
+  @keyframes cue { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(10px); } }
+
+  /* ---------- Instructor ---------- */
+  section { max-width: 1120px; margin: 0 auto; padding: clamp(56px, 9vw, 104px) clamp(16px, 5vw, 64px); }
+  .eyebrow {
+    font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 12px; margin-bottom: 28px;
+  }
+  .eyebrow::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .instructor {
+    display: grid; grid-template-columns: auto 1fr; gap: clamp(24px, 4vw, 48px); align-items: center;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: clamp(24px, 4vw, 44px);
+    box-shadow: 0 18px 50px -30px rgba(15,43,91,.35);
+  }
+  .portrait {
+    width: clamp(120px, 18vw, 180px); aspect-ratio: 1; border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--card);
+    outline: 2px solid var(--yonsei);
+    outline-offset: 2px;
+  }
+  .instructor h2 {
+    font-family: "Fraunces", Georgia, serif; font-weight: 600;
+    font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.15;
+  }
+  .role { color: var(--muted); margin-top: 6px; font-size: 1.02rem; }
+  .links { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .links a {
+    font-size: .9rem; font-weight: 500; text-decoration: none;
+    color: var(--ink);
+    padding: 8px 14px; border-radius: 999px;
+    border: 1px solid var(--line);
+    transition: border-color .2s, background .2s;
+  }
+  .links a:hover { border-color: var(--yonsei); background: rgba(15,43,91,.06); }
+
+  .photo-credit {
+    position: absolute; right: clamp(16px, 5vw, 64px); left: clamp(16px, 5vw, 64px); bottom: 14px;
+    text-align: right;
+    font-size: .7rem; opacity: .75; color: #fff;
+  }
+  .photo-credit a { color: inherit; white-space: nowrap; }
+  /* ---------- Overview ---------- */
+  :root { --brand: #0f2b5b; --brand-soft: rgba(15,43,91,.08); }
+  @media (prefers-color-scheme: dark) { :root { --brand: #8fb6ff; --brand-soft: rgba(143,182,255,.10); } }
+  .tight-top { padding-top: 0; }
+  .overview { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: stretch; }
+  .overview > div { display: flex; flex-direction: column; }
+  .overview .audience { margin-top: auto; }
+  .overview .body-text:last-of-type { margin-bottom: 26px; }
+  .journey { flex: 1; display: flex; flex-direction: column; }
+  .journey li { flex: 1 0 auto; }
+  .journey li:last-child { flex: 0 0 auto; }
+  .overview p + p { margin-top: 18px; }
+  .body-text { color: var(--muted); font-size: 1.04rem; }
+  .body-text strong { color: var(--ink); font-weight: 600; }
+  .audience {
+    margin-top: 26px; padding: 16px 18px; border-radius: 14px;
+    background: var(--brand-soft); font-size: .95rem; color: var(--ink);
+  }
+  .audience b { display: block; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); margin-bottom: 4px; }
+
+  .journey { list-style: none; position: relative; padding-left: 4px; }
+  .journey-title { font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .journey li {
+    position: relative; padding: 0 0 8px 28px; font-weight: 500; font-size: .93rem; line-height: 1.5;
+  }
+  .journey li::before {
+    content: ""; position: absolute; left: 0; top: .45em;
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--bg); border: 2.5px solid var(--brand);
+  }
+  .journey li::after {
+    content: ""; position: absolute; left: 5px; top: 1.3em; bottom: -.15em;
+    width: 1.5px; background: var(--line);
+  }
+  .journey li:last-child { padding-bottom: 0; }
+  .journey li:last-child::after { display: none; }
+  .journey li:last-child::before { background: var(--brand); }
+  .journey small { display: block; color: var(--muted); font-weight: 400; font-size: .8rem; }
+
+  /* ---------- Outcomes ---------- */
+  .outcomes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .outcome {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 26px 24px 24px;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+  }
+  .outcome:hover { transform: translateY(-3px); border-color: var(--brand); box-shadow: 0 18px 40px -28px rgba(15,43,91,.45); }
+  .outcome .num { font-family: "Fraunces", Georgia, serif; font-size: 1.9rem; font-weight: 600; color: var(--brand); line-height: 1; }
+  .outcome h3 { font-size: 1.08rem; font-weight: 600; margin: 14px 0 8px; line-height: 1.35; }
+  .outcome p { color: var(--muted); font-size: .95rem; }
+  .section-intro { color: var(--muted); margin: -10px 0 28px; max-width: 62ch; }
+  @media (max-width: 900px) {
+    .overview { grid-template-columns: 1fr; }
+    .outcomes { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) { .outcomes { grid-template-columns: 1fr; } }
+
+  /* ---------- Prerequisites ---------- */
+  .prereqs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .prereq {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 22px 22px 24px;
+  }
+  .tag {
+    display: inline-block; font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--brand-soft); color: var(--brand);
+  }
+  .prereq h3 { font-size: 1.05rem; font-weight: 600; margin: 14px 0 6px; line-height: 1.35; }
+  .prereq p { color: var(--muted); font-size: .93rem; }
+  @media (max-width: 900px) { .prereqs { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .prereqs { grid-template-columns: 1fr; } }
+
+  /* ---------- Schedule ---------- */
+  .days { display: grid; gap: 16px; }
+  .day {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    overflow: hidden; transition: border-color .2s, box-shadow .2s;
+  }
+  .day:hover { border-color: var(--brand); }
+  .day.open { box-shadow: 0 18px 44px -30px rgba(15,43,91,.45); }
+  .day-head {
+    all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
+    display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center;
+    padding: 22px 24px 14px;
+  }
+  .day-head:focus-visible { outline: 2px solid var(--brand); outline-offset: -4px; border-radius: 18px; }
+  .day-date {
+    width: 64px; text-align: center; border-radius: 12px; padding: 8px 0 7px;
+    background: var(--brand-soft); color: var(--brand); line-height: 1.1;
+  }
+  .day-date .n { display: block; font-size: .66rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .day-date .d { display: block; font-family: "Fraunces", Georgia, serif; font-size: 1.55rem; font-weight: 600; margin-top: 2px; }
+  .day-date .m { display: block; font-size: .7rem; font-weight: 500; opacity: .85; }
+  .day-title { font-size: 1.2rem; font-weight: 600; line-height: 1.3; color: var(--ink); }
+  .day-sub { display: block; color: var(--muted); font-size: .88rem; font-weight: 400; margin-top: 3px; }
+  .toggle { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: .85rem; font-weight: 500; white-space: nowrap; }
+  .toggle svg { width: 18px; height: 18px; transition: transform .25s; }
+  .day.open .toggle svg { transform: rotate(180deg); }
+  .day.open .toggle .lbl-show, .day:not(.open) .toggle .lbl-hide { display: none; }
+
+  .resources { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 24px 22px 110px; }
+  .res {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 8px 14px 8px 12px; border-radius: 12px;
+    border: 1px solid var(--line); font-size: .88rem; font-weight: 500;
+    color: var(--ink); text-decoration: none;
+    transition: border-color .2s, background .2s;
+  }
+  .res svg { width: 17px; height: 17px; color: var(--brand); flex: none; }
+  a.res:hover { border-color: var(--brand); background: var(--brand-soft); }
+  .res.soon { color: var(--muted); cursor: default; }
+  .res.soon svg { color: var(--muted); }
+  .res.soon em { font-style: normal; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+
+  .day-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 0 24px 24px; }
+  .day-collapse {
+    display: grid; grid-template-rows: 0fr;
+    transition: grid-template-rows .4s cubic-bezier(.2,.7,.2,1);
+  }
+  .day.open .day-collapse { grid-template-rows: 1fr; }
+  .day-collapse-inner { overflow: hidden; min-height: 0; }
+  .day-collapse .day-panel { opacity: 0; transform: translateY(-6px); transition: opacity .3s ease, transform .4s cubic-bezier(.2,.7,.2,1); }
+  .day.open .day-collapse .day-panel { opacity: 1; transform: none; transition-delay: .06s; }
+  @media (prefers-reduced-motion: reduce) {
+    .day-collapse, .day-collapse .day-panel { transition: none; }
+  }
+  .part { border-radius: 14px; padding: 20px 22px; background: var(--bg); border: 1px solid var(--line); }
+  .part.wide { grid-column: 1 / -1; }
+  .week {
+    font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--brand); margin: 18px 0 2px;
+  }
+  .week:first-child { margin-top: 0; }
+  .part h4 { display: flex; justify-content: space-between; align-items: baseline; font-size: .95rem; font-weight: 600; margin-bottom: 10px; }
+  .part h4 span { font-size: .78rem; font-weight: 500; color: var(--muted); }
+  .part ul { list-style: none; }
+  .part li { position: relative; padding-left: 18px; color: var(--muted); font-size: .93rem; }
+  .part li + li { margin-top: 7px; }
+  .part li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); opacity: .7; }
+  @media (max-width: 760px) {
+    .day-head { grid-template-columns: auto 1fr; gap: 16px; padding: 18px 18px 12px; }
+    .toggle { grid-column: 1 / -1; justify-self: start; }
+    .resources { padding: 0 18px 18px; }
+    .day-panel { grid-template-columns: 1fr; padding: 0 18px 18px; }
+  }
+
+  /* ---------- Daily timetable ---------- */
+  .timetable {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px 20px; margin-bottom: 26px;
+  }
+  .tt-label { font-size: .74rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+  .tt-room { font-weight: 600; color: var(--brand); margin-right: auto; }
+  .tt-slots { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .slot { padding: 6px 12px; border-radius: 10px; background: var(--brand-soft); color: var(--brand); font-weight: 600; font-size: .88rem; font-variant-numeric: tabular-nums; }
+  .gap { font-size: .76rem; color: var(--muted); }
+  .gap.lunch { padding: 4px 10px; border: 1px dashed var(--line); border-radius: 999px; }
+
+  /* ---------- Assessment ---------- */
+  .grades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grade { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+  .grade .pct { font-family: "Fraunces", Georgia, serif; font-size: clamp(2.2rem, 4vw, 2.9rem); font-weight: 600; color: var(--brand); line-height: 1; }
+  .grade h3 { font-size: 1.08rem; font-weight: 600; margin: 12px 0 6px; }
+  .grade p { color: var(--muted); font-size: .93rem; }
+  .grade-bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; margin-bottom: 18px; gap: 3px; }
+  .grade-bar span { display: block; height: 100%; border-radius: 999px; }
+
+  /* ---------- Getting started ---------- */
+  .steps { display: grid; gap: 16px; counter-reset: step; }
+  .step {
+    display: grid; grid-template-columns: auto 1fr; gap: 20px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px;
+  }
+  .step-num {
+    width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--brand); color: var(--card); font-weight: 600; font-size: .95rem;
+  }
+  .step > div { min-width: 0; }
+  .res { white-space: nowrap; }
+  .step h3 { font-size: 1.08rem; font-weight: 600; margin: 6px 0 6px; }
+  .step p { color: var(--muted); font-size: .95rem; }
+  .step p + p, .step pre + p { margin-top: 10px; }
+  .step pre {
+    margin-top: 10px; padding: 14px 16px; border-radius: 12px; overflow-x: auto;
+    background: #0b1730; color: #dbe6ff; font-size: .86rem; line-height: 1.7;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  .step code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .88em; background: var(--brand-soft); padding: 1px 6px; border-radius: 6px; color: var(--ink); }
+  .step pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+  .step .resources { padding: 14px 0 0; }
+  .note { margin-top: 10px; font-size: .88rem; color: var(--muted); }
+  .note b { color: var(--ink); font-weight: 600; }
+  .step a, .note a { color: var(--brand); font-weight: 500; text-underline-offset: 3px; }
+
+  /* ---------- Sticky navigation ---------- */
+  section[id] { scroll-margin-top: 72px; }
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    transform: translateY(-100%); transition: transform .3s ease;
+  }
+  .nav.show { transform: none; }
+  .nav-inner {
+    max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 64px);
+    display: flex; align-items: center; gap: 24px; height: 58px;
+  }
+  .nav-brand { font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap; font-size: .95rem; }
+  .nav-brand span { color: var(--muted); font-weight: 400; }
+  .nav-links { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: .87rem; font-weight: 500; white-space: nowrap;
+    padding: 7px 11px; border-radius: 9px; transition: color .2s, background .2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a.active { color: var(--brand); background: var(--brand-soft); }
+  .to-top {
+    position: fixed; right: 20px; bottom: 20px; z-index: 50;
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line);
+    background: var(--card); color: var(--brand); display: grid; place-items: center;
+    box-shadow: 0 10px 26px -12px rgba(15,43,91,.5); cursor: pointer;
+    opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .25s, transform .25s;
+  }
+  .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+  .to-top svg { width: 20px; height: 20px; }
+
+  @media (max-width: 900px) {
+    .grades { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .nav-brand span { display: none; }
+    .nav-inner { gap: 12px; }
+    .step { grid-template-columns: 1fr; gap: 12px; padding: 20px 18px; }
+    .tt-room { margin-right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .nav, .to-top { transition: none; } }
+
+  /* ---------- Follow-up event ---------- */
+  .followup {
+    display: grid; grid-template-columns: 200px 1fr; gap: clamp(20px, 3vw, 36px); align-items: start;
+    padding: clamp(20px, 3vw, 30px); border-radius: 20px;
+    background: linear-gradient(135deg, var(--brand-soft), transparent 70%), var(--card);
+    border: 1.5px solid var(--brand);
+  }
+  .followup .poster { display: block; border-radius: 12px; overflow: hidden; box-shadow: 0 14px 30px -16px rgba(8,26,58,.6); transition: transform .2s; }
+  .followup .poster:hover { transform: translateY(-3px); }
+  .followup .poster img { display: block; width: 100%; height: auto; }
+  .followup .tag { margin-bottom: 12px; }
+  .followup h3 { font-size: clamp(1.2rem, 2.2vw, 1.45rem); font-weight: 600; line-height: 1.3; }
+  .followup p { color: var(--muted); margin-top: 10px; font-size: .98rem; }
+  .fu-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 16px; font-size: .92rem; }
+  .fu-meta span { color: var(--ink); }
+  .fu-meta i { font-style: normal; color: var(--muted); font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-right: 6px; }
+  .fu-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 20px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    background: var(--brand); color: var(--card); font-weight: 600; font-size: .92rem;
+    padding: 11px 18px; border-radius: 12px; transition: filter .2s, transform .2s;
+  }
+  .btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  .btn svg { width: 16px; height: 16px; }
+  .deadline { font-size: .9rem; color: var(--ink); }
+  .deadline b { color: var(--brand); }
+  @media (max-width: 640px) {
+    .followup { grid-template-columns: 1fr; }
+    .followup .poster { max-width: 220px; }
+  }
+
+  footer {
+    text-align: center; color: var(--muted); font-size: .82rem;
+    padding: 28px 16px 40px; border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 640px) {
+    .topbar .when { display: none; }
+    .scroll-cue { display: none; }
+    .topbar .uni small .sep { display: none; }
+    .topbar .uni small .d { display: block; }
+    .instructor { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    .links { justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-bg { animation: none; transform: none; }
+    .scroll-cue::before { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#top">CSI6727</a>
+    <div class="nav-links">
+      <a href="#instructor">Instructor</a>
+      <a href="#overview">Overview</a>
+      <a href="#outcomes">Outcomes</a>
+      <a href="#prerequisites">Prerequisites</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#assessment">Assessment</a>
+      <a href="#getting-started">Getting started</a>
+    </div>
+  </div>
+</nav>
+<button class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+
+<header class="hero" id="top">
+  <div class="hero-bg" role="img" aria-label="Underwood Hall, Yonsei University"></div>
+
+  <div class="topbar">
+    <div class="uni chip">Yonsei University<small><span class="d">College of AI Convergence</span><span class="sep"> · </span><span class="d">Dept. of Computer Science</span></small></div>
+    <div class="when chip">Winter Intensive · 2027</div>
+  </div>
+
+  <div class="hero-content">
+    <h1>Applied Quantum <span class="nowrap">Computing<span class="course-id"><span class="dot"></span>CSI6727</span></span></h1>
+    <p class="subtitle">Near-Term Algorithms and Practical Skills</p>
+    <p class="ko">양자컴퓨팅 응용: 단기적 알고리즘과 활용 능력</p>
+
+    <div class="meta">
+      <span><i>Dates</i><b>4 – 19 January 2027</b></span>
+      <span><i>Format</i><b>12 days · 48 hours · 3 credits</b></span>
+      <span><i>Language</i><b>English</b></span>
+    </div>
+  </div>
+
+  <p class="photo-credit">Underwood Hall, Yonsei University. Image taken from <a href="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4wcx-brIWpp3RjwIg8lDaZACnu8fdpQwBPNT3rhg8f0ZLI3goZSfxKMFrQMQibNpYddBNNWnNs5aZnaMyLlc3DufJqgmk0HPablDFAXnh0w_Zoc0xf1XJc2o15LJt586XGaIg=s1360-w1360-h1020" target="_blank" rel="noopener">Google Maps</a></p>
+  <a class="scroll-cue" href="#instructor" aria-label="Scroll to instructor"></a>
+</header>
+
+<main>
+  <section id="instructor">
+    <div class="eyebrow">Instructor</div>
+    <div class="instructor">
+      <img class="portrait" src="assets/img/profile.jpg" alt="Ritajit Majumdar">
+      <div>
+        <h2>Ritajit Majumdar</h2>
+        <p class="role">Research Scientist, IBM Quantum</p>
+        <div class="links">
+          <a href="https://ritajitmajumdar1.github.io" target="_blank" rel="noopener">Website</a>
+          <a href="https://scholar.google.com/citations?user=ikohpY4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+          <a href="https://github.com/ritajitmajumdar1" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="overview" class="tight-top">
+    <div class="eyebrow">Course overview</div>
+    <div class="overview">
+      <div>
+        <p class="body-text">Quantum computers with more than a hundred qubits are available today, but they are noisy, and textbook algorithms rarely survive contact with real hardware. This course is about what you can do with them now.</p>
+        <p class="body-text">Over twelve intensive days we go from writing and running circuits in <strong>Qiskit</strong> to the methods used in current research: hybrid quantum&ndash;classical algorithms such as <strong>VQE</strong> for chemistry and <strong>QAOA</strong> for optimisation, <strong>sample-based quantum diagonalization</strong>, <strong>Hamiltonian simulation</strong> by Trotterization, and the <strong>error suppression and mitigation</strong> techniques that make results from noisy hardware trustworthy.</p>
+        <p class="body-text">Every day pairs theory with a hands-on lab, and the course closes with a two-day capstone project and presentation.</p>
+        <div class="audience">
+          <b>Who it&rsquo;s for</b>
+          Advanced undergraduates, MSc/PhD students and researchers in physics, computer science, chemistry and engineering who have taken a first course in quantum computing.
+        </div>
+      </div>
+      <div>
+        <div class="journey-title">The journey</div>
+        <ol class="journey">
+          <li>Qiskit &amp; Qiskit Runtime<small>Circuits, transpilation, Sampler and Estimator</small></li>
+          <li>Textbook algorithms on noisy hardware<small>Where depth and noise start to bite</small></li>
+          <li>The hybrid quantum&ndash;classical paradigm<small>Cost functions, optimisers, measurement</small></li>
+          <li>VQE for quantum chemistry<small>From molecules to qubit Hamiltonians</small></li>
+          <li>QAOA for combinatorial optimisation<small>Problem and mixer Hamiltonians</small></li>
+          <li>Quantum diagonalization<small>Sample-based methods beyond variational</small></li>
+          <li>Hamiltonian simulation<small>Trotterized time evolution</small></li>
+          <li>Error suppression &amp; mitigation<small>Getting reliable numbers from noisy devices</small></li>
+          <li>Capstone project<small>Execution, analysis and presentation</small></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="outcomes" class="tight-top">
+    <div class="eyebrow">Course outcomes</div>
+    <p class="section-intro">By the end of the course, students will be able to:</p>
+    <div class="outcomes">
+      <article class="outcome"><div class="num">01</div><h3>Recognise where textbook algorithms break</h3><p>Run familiar algorithms on near-term devices and explain how circuit depth, qubit count and noise limit what they can deliver.</p></article>
+      <article class="outcome"><div class="num">02</div><h3>Build hybrid quantum&ndash;classical algorithms</h3><p>Design, implement and tune VQE for molecular ground states and QAOA for combinatorial optimisation, and choose an optimiser that suits the problem.</p></article>
+      <article class="outcome"><div class="num">03</div><h3>Go beyond variational methods</h3><p>Apply sample-based quantum diagonalization to chemistry problems where purely variational approaches struggle.</p></article>
+      <article class="outcome"><div class="num">04</div><h3>Simulate quantum dynamics</h3><p>Implement Trotterized Hamiltonian simulation and reason about the trade-off between accuracy and circuit depth.</p></article>
+      <article class="outcome"><div class="num">05</div><h3>Get reliable results from noisy hardware</h3><p>Use error suppression and mitigation techniques, and judge when each one is worth its cost in time and shots.</p></article>
+      <article class="outcome"><div class="num">06</div><h3>Work fluently in Qiskit</h3><p>Write, transpile and execute complete workflows with Qiskit and Qiskit Runtime, from a first circuit to a research-style project.</p></article>
+    </div>
+  </section>
+
+  <section id="prerequisites" class="tight-top">
+    <div class="eyebrow">Prerequisites</div>
+    <div class="prereqs">
+      <article class="prereq"><span class="tag">Required</span><h3>Linear algebra &amp; probability</h3><p>Vectors, matrices, eigenvalues and tensor products; probability distributions, expectation values and variance.</p></article>
+      <article class="prereq"><span class="tag">Required</span><h3>Basic quantum computing</h3><p>Qubits, gates and measurement, and textbook algorithms such as Deutsch&ndash;Jozsa and Bernstein&ndash;Vazirani.</p></article>
+      <article class="prereq"><span class="tag">Required</span><h3>Python programming</h3><p>Writing functions, working with lists and dictionaries, and using NumPy and Matplotlib.</p></article>
+      <article class="prereq"><span class="tag">Helpful</span><h3>Experience with Qiskit</h3><p>Desirable but not required. Day 1 starts from the Qiskit essentials.</p></article>
+    </div>
+  </section>
+
+  <section id="schedule" class="tight-top">
+    <div class="eyebrow">Schedule</div>
+    <div class="timetable">
+      <span class="tt-label">Every day</span><span class="tt-room">Room D504</span>
+      <div class="tt-slots">
+        <span class="slot">10:00&ndash;10:50 am</span><span class="gap">10 min</span>
+        <span class="slot">11:00&ndash;11:50 am</span><span class="gap lunch">Lunch</span>
+        <span class="slot">1:00&ndash;1:50 pm</span><span class="gap">10 min</span>
+        <span class="slot">2:00&ndash;2:50 pm</span>
+      </div>
+    </div>
+    <div class="days">
+
+      <h3 class="week">Week 1 &middot; 4&ndash;8 January</h3>
+
+      <!-- ===== Day 1 ===== -->
+      <article class="day" id="day1">
+        <button class="day-head" aria-expanded="false" aria-controls="day1-panel">
+          <span class="day-date"><span class="n">Day 1</span><span class="d">4</span><span class="m">Jan · Mon</span></span>
+          <span class="day-title">Qiskit Essentials and Runtime</span>
+          <span class="toggle"><span class="lbl-show">Show details</span><span class="lbl-hide">Hide details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="resources">
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 10-2 2 2 2M16 10l2 2-2 2M13 9l-2 6"/></svg>Tutorial notebook <em>Coming soon</em></span>
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Tutorial solutions <em>Coming soon</em></span>
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="m9 14 2 2 4-4"/></svg>Assignment 1 <em>Coming soon</em></span>
+        </div>
+        <div class="day-collapse" id="day1-panel" inert><div class="day-collapse-inner"><div class="day-panel">
+          <div class="part">
+            <h4>Theory <span>1.5 h</span></h4>
+            <ul>
+              <li>The Qiskit stack and the Qiskit pattern: map, optimise, execute, post-process</li>
+              <li>From circuit to hardware: transpilation, native gates and qubit layout on IBM Nighthawk</li>
+              <li>Expectation values and the two Runtime primitives, Sampler and Estimator</li>
+              <li>Bit ordering, mapping observables to the hardware layout, and execution modes</li>
+            </ul>
+          </div>
+          <div class="part">
+            <h4>Hands-on <span>2.5 h</span></h4>
+            <ul>
+              <li>Set up the environment and warm up with Qiskit&rsquo;s bit ordering</li>
+              <li>Build a 10-qubit GHZ state and predict its expectation values by hand</li>
+              <li>Compute expectation values from bitstrings with Sampler, then directly with Estimator</li>
+              <li>Transpile and run the experiment on IBM quantum hardware</li>
+              <li>Analyse how the signal decays as more qubits are measured</li>
+            </ul>
+          </div>
+        </div></div></div>
+      </article>
+
+      <!-- ===== Day 2 ===== -->
+      <article class="day" id="day2">
+        <button class="day-head" aria-expanded="false" aria-controls="day2-panel">
+          <span class="day-date"><span class="n">Day 2</span><span class="d">5</span><span class="m">Jan · Tue</span></span>
+          <span class="day-title">Textbook Algorithms on Noisy Hardware</span>
+          <span class="toggle"><span class="lbl-show">Show details</span><span class="lbl-hide">Hide details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="resources">
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 10-2 2 2 2M16 10l2 2-2 2M13 9l-2 6"/></svg>Tutorial notebook <em>Coming soon</em></span>
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Tutorial solutions <em>Coming soon</em></span>
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="m9 14 2 2 4-4"/></svg>Assignment 2 <em>Coming soon</em></span>
+        </div>
+        <div class="day-collapse" id="day2-panel" inert><div class="day-collapse-inner"><div class="day-panel">
+          <div class="part">
+            <h4>Theory <span>2 h</span></h4>
+            <ul>
+              <li>What a circuit costs on hardware: routing, two-qubit gate count and an error budget</li>
+              <li>Bernstein&ndash;Vazirani revisited, and what its output really is</li>
+              <li>Why bitstring fidelity is unforgiving while expectation values degrade gracefully</li>
+              <li>What a near-term algorithm should look like</li>
+            </ul>
+          </div>
+          <div class="part">
+            <h4>Hands-on <span>2 h</span></h4>
+            <ul>
+              <li>Estimate the cost and error budget of Bernstein&ndash;Vazirani circuits after transpilation</li>
+              <li>Run Bernstein&ndash;Vazirani across problem sizes on hardware and watch wrong answers become common</li>
+              <li>Re-read the same data through expectation values to recover the hidden string</li>
+            </ul>
+          </div>
+        </div></div></div>
+      </article>
+
+      <!-- ===== Day 3 ===== -->
+      <article class="day" id="day3">
+        <button class="day-head" aria-expanded="false" aria-controls="day3-panel">
+          <span class="day-date"><span class="n">Day 3</span><span class="d">6</span><span class="m">Jan · Wed</span></span>
+          <span class="day-title">The Hybrid Quantum&ndash;Classical Paradigm</span>
+          <span class="toggle"><span class="lbl-show">Show details</span><span class="lbl-hide">Hide details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="resources">
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 10-2 2 2 2M16 10l2 2-2 2M13 9l-2 6"/></svg>Tutorial notebook <em>Coming soon</em></span>
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Tutorial solutions <em>Coming soon</em></span>
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="m9 14 2 2 4-4"/></svg>Assignment 3 <em>Coming soon</em></span>
+        </div>
+        <div class="day-collapse" id="day3-panel" inert><div class="day-collapse-inner"><div class="day-panel">
+          <div class="part">
+            <h4>Theory <span>2 h</span></h4>
+            <ul>
+              <li>The hybrid computation model and the pre-fault-tolerant paradigm</li>
+              <li>Why the quantum processor evaluates the cost, and what stays classical</li>
+              <li>Cost functions, measurement strategies and optimisation loops</li>
+              <li>What an optimiser sees: COBYLA in detail, and gradients via the parameter-shift rule</li>
+            </ul>
+          </div>
+          <div class="part">
+            <h4>Hands-on <span>2 h</span></h4>
+            <ul>
+              <li>Build a hybrid workflow around a cost function, and measure how noisy it is</li>
+              <li>Look inside COBYLA: trust regions, evaluation budgets, and why noise makes it stop early</li>
+            </ul>
+          </div>
+        </div></div></div>
+      </article>
+
+      <!-- ===== Day 4 ===== -->
+      <article class="day" id="day4">
+        <button class="day-head" aria-expanded="false" aria-controls="day4-panel">
+          <span class="day-date"><span class="n">Day 4</span><span class="d">7</span><span class="m">Jan · Thu</span></span>
+          <span class="day-title">VQE for Quantum Chemistry</span>
+          <span class="toggle"><span class="lbl-show">Show details</span><span class="lbl-hide">Hide details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="resources">
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 10-2 2 2 2M16 10l2 2-2 2M13 9l-2 6"/></svg>Tutorial notebook <em>Coming soon</em></span>
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Tutorial solutions <em>Coming soon</em></span>
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="m9 14 2 2 4-4"/></svg>Assignment 4 <em>Coming soon</em></span>
+        </div>
+        <div class="day-collapse" id="day4-panel" inert><div class="day-collapse-inner"><div class="day-panel">
+          <div class="part">
+            <h4>Theory <span>1.5 h</span></h4>
+            <ul>
+              <li>From molecules to qubits: orbitals, second quantisation and the Jordan&ndash;Wigner transformation</li>
+              <li>The variational principle, and what makes a good ansatz</li>
+              <li>From coupled cluster to UCCSD, and what it costs on hardware</li>
+            </ul>
+          </div>
+          <div class="part">
+            <h4>Hands-on <span>2.5 h</span></h4>
+            <ul>
+              <li>VQE for H<sub>2</sub> with a one-parameter ansatz</li>
+              <li>VQE for LiH in a small active space with COBYLA</li>
+              <li>Chemistry-inspired vs hardware-efficient ans&auml;tze: accuracy, circuit cost and particle number</li>
+            </ul>
+          </div>
+        </div></div></div>
+      </article>
+
+      <!-- ===== Day 5 ===== -->
+      <article class="day" id="day5">
+        <button class="day-head" aria-expanded="false" aria-controls="day5-panel">
+          <span class="day-date"><span class="n">Day 5</span><span class="d">8</span><span class="m">Jan · Fri</span></span>
+          <span class="day-title">QAOA for Combinatorial Optimisation</span>
+          <span class="toggle"><span class="lbl-show">Show details</span><span class="lbl-hide">Hide details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="resources">
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 10-2 2 2 2M16 10l2 2-2 2M13 9l-2 6"/></svg>Tutorial notebook <em>Coming soon</em></span>
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Tutorial solutions <em>Coming soon</em></span>
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="m9 14 2 2 4-4"/></svg>Assignment 5 <em>Coming soon</em></span>
+        </div>
+        <div class="day-collapse" id="day5-panel" inert><div class="day-collapse-inner"><div class="day-panel">
+          <div class="part">
+            <h4>Theory <span>2 h</span></h4>
+            <ul>
+              <li>QUBO and Ising formulations of combinatorial optimisation problems</li>
+              <li>Problem and mixer Hamiltonians for unconstrained optimisation</li>
+            </ul>
+          </div>
+          <div class="part">
+            <h4>Hands-on <span>2 h</span></h4>
+            <ul>
+              <li>Finding the maximum cut of a graph using QAOA</li>
+            </ul>
+          </div>
+        </div></div></div>
+      </article>
+
+      <h3 class="week">Week 2 &middot; 11&ndash;15 January</h3>
+
+      <!-- ===== Day 6 ===== -->
+      <article class="day" id="day6">
+        <button class="day-head" aria-expanded="false" aria-controls="day6-panel">
+          <span class="day-date"><span class="n">Day 6</span><span class="d">11</span><span class="m">Jan · Mon</span></span>
+          <span class="day-title">Variational Algorithms at Scale</span>
+          <span class="toggle"><span class="lbl-show">Show details</span><span class="lbl-hide">Hide details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="resources">
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 10-2 2 2 2M16 10l2 2-2 2M13 9l-2 6"/></svg>Tutorial notebook <em>Coming soon</em></span>
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Tutorial solutions <em>Coming soon</em></span>
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="m9 14 2 2 4-4"/></svg>Assignment 6 <em>Coming soon</em></span>
+        </div>
+        <div class="day-collapse" id="day6-panel" inert><div class="day-collapse-inner"><div class="day-panel">
+          <div class="part">
+            <h4>Theory <span>2 h</span></h4>
+            <ul>
+              <li>Parameterised quantum circuits and ansatz design, revisited at larger scale</li>
+              <li>Gradient-based and gradient-free optimisers: gradient descent and SPSA</li>
+              <li>An initial look at barren plateaus</li>
+            </ul>
+          </div>
+          <div class="part">
+            <h4>Hands-on <span>2 h</span></h4>
+            <ul>
+              <li>Training the VQE and QAOA problems from <span class="nowrap">Days 4&ndash;5</span> at larger sizes</li>
+              <li>Comparing gradient-based and gradient-free optimisers</li>
+              <li>Observing optimisation landscapes and the onset of barren plateaus</li>
+            </ul>
+          </div>
+        </div></div></div>
+      </article>
+
+      <!-- ===== Day 7 ===== -->
+      <article class="day" id="day7">
+        <button class="day-head" aria-expanded="false" aria-controls="day7-panel">
+          <span class="day-date"><span class="n">Day 7</span><span class="d">12</span><span class="m">Jan · Tue</span></span>
+          <span class="day-title">Quantum Diagonalization Techniques</span>
+          <span class="toggle"><span class="lbl-show">Show details</span><span class="lbl-hide">Hide details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="resources">
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 10-2 2 2 2M16 10l2 2-2 2M13 9l-2 6"/></svg>Tutorial notebook <em>Coming soon</em></span>
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Tutorial solutions <em>Coming soon</em></span>
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="m9 14 2 2 4-4"/></svg>Assignment 7 <em>Coming soon</em></span>
+        </div>
+        <div class="day-collapse" id="day7-panel" inert><div class="day-collapse-inner"><div class="day-panel">
+          <div class="part">
+            <h4>Theory <span>2 h</span></h4>
+            <ul>
+              <li>Limitations of variational methods</li>
+              <li>Sample-based quantum diagonalization (SQD)</li>
+            </ul>
+          </div>
+          <div class="part">
+            <h4>Hands-on <span>1 h</span></h4>
+            <ul>
+              <li>Finding the ground state of a molecule using SQD</li>
+            </ul>
+          </div>
+          <div class="part wide">
+            <h4>Student presentations <span>1 h</span></h4>
+            <ul>
+              <li>QAOA for constrained optimisation, highlighting its versatility beyond unconstrained problems</li>
+            </ul>
+          </div>
+        </div></div></div>
+      </article>
+
+      <!-- ===== Day 8 ===== -->
+      <article class="day" id="day8">
+        <button class="day-head" aria-expanded="false" aria-controls="day8-panel">
+          <span class="day-date"><span class="n">Day 8</span><span class="d">13</span><span class="m">Jan · Wed</span></span>
+          <span class="day-title">Hamiltonian Simulation</span>
+          <span class="toggle"><span class="lbl-show">Show details</span><span class="lbl-hide">Hide details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="resources">
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 10-2 2 2 2M16 10l2 2-2 2M13 9l-2 6"/></svg>Tutorial notebook <em>Coming soon</em></span>
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Tutorial solutions <em>Coming soon</em></span>
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="m9 14 2 2 4-4"/></svg>Assignment 8 <em>Coming soon</em></span>
+        </div>
+        <div class="day-collapse" id="day8-panel" inert><div class="day-collapse-inner"><div class="day-panel">
+          <div class="part">
+            <h4>Theory <span>2.5 h</span></h4>
+            <ul>
+              <li>Introduction to Hamiltonian simulation</li>
+              <li>Lie&ndash;Trotter and Suzuki&ndash;Trotter decompositions</li>
+            </ul>
+          </div>
+          <div class="part">
+            <h4>Hands-on <span>1.5 h</span></h4>
+            <ul>
+              <li>Constructing Hamiltonian simulation circuits with Trotterization in Qiskit</li>
+              <li>Comparing accuracy and circuit depth of Lie&ndash;Trotter and Suzuki&ndash;Trotter decompositions</li>
+            </ul>
+          </div>
+        </div></div></div>
+      </article>
+
+      <!-- ===== Day 9 ===== -->
+      <article class="day" id="day9">
+        <button class="day-head" aria-expanded="false" aria-controls="day9-panel">
+          <span class="day-date"><span class="n">Day 9</span><span class="d">14</span><span class="m">Jan · Thu</span></span>
+          <span class="day-title">Error Mitigation and Suppression I</span>
+          <span class="toggle"><span class="lbl-show">Show details</span><span class="lbl-hide">Hide details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="resources">
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 10-2 2 2 2M16 10l2 2-2 2M13 9l-2 6"/></svg>Tutorial notebook <em>Coming soon</em></span>
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Tutorial solutions <em>Coming soon</em></span>
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="m9 14 2 2 4-4"/></svg>Assignment 9 <em>Coming soon</em></span>
+        </div>
+        <div class="day-collapse" id="day9-panel" inert><div class="day-collapse-inner"><div class="day-panel">
+          <div class="part">
+            <h4>Theory <span>2 h</span></h4>
+            <ul>
+              <li>Noise sources in quantum hardware</li>
+              <li>Dynamical decoupling, Pauli twirling, zero-noise extrapolation (ZNE) and TREX</li>
+            </ul>
+          </div>
+          <div class="part">
+            <h4>Hands-on <span>1 h</span></h4>
+            <ul>
+              <li>Implementing error suppression and mitigation with Qiskit</li>
+            </ul>
+          </div>
+          <div class="part wide">
+            <h4>Open guided discussion <span>1 h</span></h4>
+            <ul>
+              <li>Brainstorming techniques to choose good noise factors for ZNE</li>
+            </ul>
+          </div>
+        </div></div></div>
+      </article>
+
+      <!-- ===== Day 10 ===== -->
+      <article class="day" id="day10">
+        <button class="day-head" aria-expanded="false" aria-controls="day10-panel">
+          <span class="day-date"><span class="n">Day 10</span><span class="d">15</span><span class="m">Jan · Fri</span></span>
+          <span class="day-title">Error Mitigation and Suppression II</span>
+          <span class="toggle"><span class="lbl-show">Show details</span><span class="lbl-hide">Hide details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="resources">
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 10-2 2 2 2M16 10l2 2-2 2M13 9l-2 6"/></svg>Tutorial notebook <em>Coming soon</em></span>
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Tutorial solutions <em>Coming soon</em></span>
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="m9 14 2 2 4-4"/></svg>Assignment 10 <em>Coming soon</em></span>
+        </div>
+        <div class="day-collapse" id="day10-panel" inert><div class="day-collapse-inner"><div class="day-panel">
+          <div class="part">
+            <h4>Theory <span>1 h</span></h4>
+            <ul>
+              <li>Recent developments in error mitigation</li>
+            </ul>
+          </div>
+          <div class="part">
+            <h4>Hands-on <span>3 h</span></h4>
+            <ul>
+              <li>Finding good noise factors for ZNE using Cliffordization</li>
+              <li>Applying error mitigation to Hamiltonian simulation</li>
+            </ul>
+          </div>
+        </div></div></div>
+      </article>
+
+      <h3 class="week">Week 3 &middot; 18&ndash;19 January</h3>
+
+      <!-- ===== Day 11 ===== -->
+      <article class="day" id="day11">
+        <button class="day-head" aria-expanded="false" aria-controls="day11-panel">
+          <span class="day-date"><span class="n">Day 11</span><span class="d">18</span><span class="m">Jan · Mon</span></span>
+          <span class="day-title">Capstone Project: Execution</span>
+          <span class="toggle"><span class="lbl-show">Show details</span><span class="lbl-hide">Hide details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="resources">
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="m9 14 2 2 4-4"/></svg>Project brief <em>Coming soon</em></span>
+        </div>
+        <div class="day-collapse" id="day11-panel" inert><div class="day-collapse-inner"><div class="day-panel">
+          <div class="part wide">
+            <h4>Project work <span>4 h</span></h4>
+            <ul>
+              <li>Project discussion and formulation</li>
+              <li>Small-scale implementation</li>
+              <li>Debugging and optimisation</li>
+            </ul>
+          </div>
+        </div></div></div>
+      </article>
+
+      <!-- ===== Day 12 ===== -->
+      <article class="day" id="day12">
+        <button class="day-head" aria-expanded="false" aria-controls="day12-panel">
+          <span class="day-date"><span class="n">Day 12</span><span class="d">19</span><span class="m">Jan · Tue</span></span>
+          <span class="day-title">Capstone Project: Analysis and Presentation</span>
+          <span class="toggle"><span class="lbl-show">Show details</span><span class="lbl-hide">Hide details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="resources">
+          <span class="res soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Presentation guidelines <em>Coming soon</em></span>
+        </div>
+        <div class="day-collapse" id="day12-panel" inert><div class="day-collapse-inner"><div class="day-panel">
+          <div class="part">
+            <h4>Project work <span>3 h</span></h4>
+            <ul>
+              <li>Large-scale implementation</li>
+              <li>Result analysis</li>
+            </ul>
+          </div>
+          <div class="part">
+            <h4>Presentations and discussion <span>1 h</span></h4>
+            <ul>
+              <li>Student presentations</li>
+              <li>Research-style feedback and discussion of publishability</li>
+            </ul>
+          </div>
+        </div></div></div>
+      </article>
+
+      <h3 class="week">After the course &middot; 20&ndash;21 January</h3>
+      <article class="followup" id="r2u">
+        <a class="poster" href="assets/img/r2u_poster.jpg" target="_blank" rel="noopener" aria-label="Open the workshop poster">
+          <img src="assets/img/r2u_poster_thumb.jpg" alt="Poster for the 4th Yonsei&ndash;IBM Road to Utility (R2U) Workshop, 20&ndash;21 January 2027" loading="lazy">
+        </a>
+        <div>
+          <span class="tag">Optional follow-up</span>
+          <h3>4th Yonsei&ndash;IBM Road to Utility (R2U) Workshop &amp; Hackathon</h3>
+          <p>Right after the course, two days to take what you have learned further. Day 1 brings talks and hands-on tutorials, including SQD and hardware-aware QAOA, the methods from Days 5 and 7. Day 2 is a hackathon on the QDC 2026 challenges, and outstanding participants receive IBM Quantum research support.</p>
+          <div class="fu-meta">
+            <span><i>Wed 20 Jan</i>1:00&ndash;7:00 pm</span>
+            <span><i>Thu 21 Jan</i>1:00&ndash;5:00 pm</span>
+            <span><i>Where</i>Science Hall B104</span>
+            <span><i>Language</i>English</span>
+          </div>
+          <div class="fu-cta">
+            <a class="btn" href="https://ysquantum.yonsei.ac.kr/ko/program_view?no=31" target="_blank" rel="noopener">Details and registration<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <span class="deadline">Apply by <b>15 January, 5:00 pm</b></span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="assessment" class="tight-top">
+    <div class="eyebrow">Assessment</div>
+    <div class="grade-bar" role="img" aria-label="Assignments 40%, capstone project 50%, presentation 10%">
+      <span style="flex:40;background:var(--brand)"></span>
+      <span style="flex:50;background:color-mix(in srgb, var(--brand) 60%, var(--bg))"></span>
+      <span style="flex:10;background:color-mix(in srgb, var(--brand) 30%, var(--bg))"></span>
+    </div>
+    <div class="grades">
+      <article class="grade"><div class="pct">40%</div><h3>Assignments</h3><p>Set with the labs on <span class="nowrap">Days 1&ndash;10</span>. Each one extends that day&rsquo;s hands-on work, and its deadline is given with the assignment.</p></article>
+      <article class="grade"><div class="pct">50%</div><h3>Capstone project</h3><p>A research-style project on <span class="nowrap">Days 11&ndash;12</span>: formulate a problem, implement it at small scale, then scale it up on quantum hardware and analyse the results.</p></article>
+      <article class="grade"><div class="pct">10%</div><h3>Presentation</h3><p>Present your capstone results on Day 12 and discuss them with the class.</p></article>
+    </div>
+  </section>
+
+  <section id="getting-started" class="tight-top">
+    <div class="eyebrow">Getting started</div>
+    <div class="steps">
+      <article class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h3>Install the course environment</h3>
+<pre><code>conda env create -f environment.yml
+conda activate csi6727
+jupyter lab</code></pre>
+          <p class="note"><b>Prefer not to install locally, or on Windows?</b> Use <a href="https://qbraid.com" target="_blank" rel="noopener">qBraid</a> and install <code>requirements.txt</code> there. (<code>pyscf</code> and <code>ffsim</code>, used on Days 4 and 7, do not install on native Windows; WSL2 also works.)</p>
+          <div class="resources">
+            <a class="res" href="setup/environment.yml" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>environment.yml</a>
+            <a class="res" href="setup/requirements.txt" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>requirements.txt</a>
+          </div>
+        </div>
+      </article>
+      <article class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h3>Run the setup check</h3>
+          <p>Run every cell of <code>00_setup_check.ipynb</code>. It should end with <b>READY FOR DAY 1</b>.</p>
+          <div class="resources">
+            <a class="res" href="setup/00_setup_check.ipynb" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 10-2 2 2 2M16 10l2 2-2 2M13 9l-2 6"/></svg>Setup check notebook</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>CSI6727 · Yonsei University · Seoul · 2027</footer>
+
+<script>
+  document.querySelectorAll('.day').forEach(function (day) {
+    var btn = day.querySelector('.day-head');
+    var panel = day.querySelector('.day-collapse');
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      day.classList.toggle('open', !open);
+      if (open) { panel.setAttribute('inert', ''); } else { panel.removeAttribute('inert'); }
+    });
+  });
+</script>
+<script>
+  (function () {
+    var nav = document.querySelector('.nav'), top = document.querySelector('.to-top'), hero = document.querySelector('.hero');
+    var links = [].slice.call(document.querySelectorAll('.nav-links a'));
+    function onScroll() {
+      var past = window.scrollY > hero.offsetHeight - 80;
+      nav.classList.toggle('show', past);
+      top.classList.toggle('show', past);
+      var current = null;
+      links.forEach(function (a) {
+        var sec = document.querySelector(a.getAttribute('href'));
+        if (sec && sec.getBoundingClientRect().top < 120) current = a;
+      });
+      links.forEach(function (a) { a.classList.toggle('active', a === current); });
+      if (current) {
+        var box = current.parentNode, l = current.offsetLeft, w = current.offsetWidth;
+        if (l < box.scrollLeft || l + w > box.scrollLeft + box.clientWidth) box.scrollLeft = l - 12;
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  })();
+</script>
+</body>
+</html>
