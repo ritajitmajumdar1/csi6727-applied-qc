@@ -482,10 +482,39 @@
     .followup .poster { max-width: 220px; }
   }
 
-  footer {
-    text-align: center; color: var(--muted); font-size: .82rem;
-    padding: 28px 16px 40px; border-top: 1px solid var(--line);
+  .site-footer {
+    background: var(--yonsei-deep); color: #e6ecf8;
+    position: relative; overflow: hidden;
   }
+  .site-footer::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 60% 80% at 85% 0%, rgba(127,178,255,.16), transparent 70%);
+  }
+  .sf-inner { position: relative; max-width: 1120px; margin: 0 auto; padding: clamp(56px, 9vw, 96px) clamp(16px, 5vw, 64px) 28px; }
+  .sf-kicker { font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .site-footer h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: clamp(2.2rem, 5.5vw, 3.8rem); line-height: 1.05; margin: 14px 0 12px; color: #fff; }
+  .sf-lead { color: #b9c6df; font-size: 1.05rem; max-width: 48ch; }
+  .sf-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .sf-btn {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    font-weight: 600; font-size: .92rem; padding: 12px 18px; border-radius: 12px;
+    color: #fff; border: 1px solid rgba(255,255,255,.28); transition: background .2s, transform .2s;
+  }
+  .sf-btn:hover { background: rgba(255,255,255,.08); transform: translateY(-1px); }
+  .sf-btn.primary { background: #fff; color: var(--yonsei); border-color: #fff; }
+  .sf-btn.primary:hover { background: #e9f0ff; }
+  .sf-btn svg { width: 16px; height: 16px; }
+  .sf-cols {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    margin-top: clamp(48px, 7vw, 72px); padding-top: 32px; border-top: 1px solid rgba(255,255,255,.14);
+  }
+  .sf-cols h4 { font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8fa3c7; margin-bottom: 10px; }
+  .sf-cols p { color: #d5deee; font-size: .93rem; line-height: 1.7; }
+  .sf-cols p + p { margin-top: 8px; }
+  .sf-cols a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.25); }
+  .sf-cols a:hover { border-bottom-color: #fff; }
+  .sf-bottom { margin-top: 40px; font-size: .8rem; color: #8fa3c7; }
+  @media (max-width: 760px) { .sf-cols { grid-template-columns: 1fr; gap: 22px; } }
 
   @media (max-width: 640px) {
     .topbar .when { display: none; }
@@ -1073,7 +1102,36 @@ jupyter lab</code></pre>
   </section>
 </main>
 
-<footer>CSI6727 · Yonsei University · Seoul · 2027</footer>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-cta">
+      <p class="sf-kicker">Room D504 &middot; 10:00 am</p>
+      <h2>See you on 4 January.</h2>
+      <p class="sf-lead">Twelve days, from your first circuit to a research-style project on quantum hardware.</p>
+      <div class="sf-buttons">
+        <a class="sf-btn primary" href="#getting-started">Get set up<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="sf-btn" href="#schedule">View the schedule</a>
+      </div>
+    </div>
+    <div class="sf-cols">
+      <div>
+        <h4>Course</h4>
+        <p>CSI6727 &middot; Applied Quantum Computing</p>
+        <p>College of AI Convergence<br>Department of Computer Science<br>Yonsei University</p>
+      </div>
+      <div>
+        <h4>Instructor</h4>
+        <p>Ritajit Majumdar<br>Research Scientist, IBM Quantum</p>
+        <p><a href="https://ritajitmajumdar1.github.io" target="_blank" rel="noopener">Website</a></p>
+      </div>
+      <div>
+        <h4>Links</h4>
+        <p><a href="#schedule">Schedule</a><br><a href="#assessment">Assessment</a><br><a href="#r2u">R2U workshop &amp; hackathon</a><br><a href="https://github.com/ritajitmajumdar1/csi6727-applied-qc" target="_blank" rel="noopener">Course repository on GitHub</a></p>
+      </div>
+    </div>
+    <div class="sf-bottom">CSI6727 &middot; Yonsei University &middot; Seoul &middot; 2027</div>
+  </div>
+</footer>
 
 <script>
   document.querySelectorAll('.day').forEach(function (day) {
