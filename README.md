@@ -1,7 +1,7 @@
 # CSI6727 · Applied Quantum Computing: Near-Term Algorithms and Practical Skills
 
 Yonsei University, College of AI Convergence, Department of Computer Science
-Intensive graduate course, 4–19 January 2027 · Room D504
+Intensive graduate course, 4–19 January 2027 · Room A542
 Instructor: Dr. Ritajit Majumdar (IBM Quantum)
 
 **Course website:** https://ritajitmajumdar1.github.io/csi6727-applied-qc/
